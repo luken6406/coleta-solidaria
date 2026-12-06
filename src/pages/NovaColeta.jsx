@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { criarColeta } from '../api.js'
 
 function NovaColeta() {
   const [endereco, setEndereco] = useState('')
@@ -18,7 +19,7 @@ function NovaColeta() {
     }
   }
 
-  function agendar(evento) {
+  async function agendar(evento) {
     evento.preventDefault()
 
     if (endereco === '' || bairro === '' || data === '') {
@@ -31,7 +32,17 @@ function NovaColeta() {
       return
     }
 
-    navigate('/morador')
+    try {
+      await criarColeta({
+        endereco: endereco,
+        bairro: bairro,
+        data: data,
+        materiais: materiais,
+      })
+      navigate('/morador')
+    } catch (erro) {
+      alert(erro.message)
+    }
   }
 
   return (
@@ -73,6 +84,7 @@ function NovaColeta() {
         <label><input type="checkbox" value="Papel" onChange={marcarMaterial} /> Papel</label>
         <label><input type="checkbox" value="Vidro" onChange={marcarMaterial} /> Vidro</label>
         <label><input type="checkbox" value="Metal" onChange={marcarMaterial} /> Metal</label>
+        <label><input type="checkbox" value="Eletrônico" onChange={marcarMaterial} /> Eletrônico</label>
       </div>
 
       <button className="w-full rounded-md bg-green-600 p-2 font-bold text-white hover:bg-green-700">

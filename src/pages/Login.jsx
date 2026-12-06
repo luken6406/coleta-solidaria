@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSessao } from '../sessao.js'
+import { entrar } from '../api.js'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -8,7 +9,7 @@ function Login() {
   const sessao = useSessao()
   const navigate = useNavigate()
 
-  function entrar(evento) {
+  async function entrarNaConta(evento) {
     evento.preventDefault()
 
     if (email === '' || senha === '') {
@@ -16,12 +17,22 @@ function Login() {
       return
     }
 
-    sessao.entrar(email)
-    navigate('/morador')
+    try {
+      const dados = await entrar(email, senha)
+      sessao.entrar(dados.token, dados.usuario)
+
+      if (dados.usuario.perfil === 'MORADOR') {
+        navigate('/morador')
+      } else {
+        navigate('/catador')
+      }
+    } catch (erro) {
+      alert(erro.message)
+    }
   }
 
   return (
-    <form onSubmit={entrar} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <form onSubmit={entrarNaConta} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <h1 className="mb-1 text-2xl font-bold">Entrar</h1>
       <p className="mb-6 text-sm text-gray-500">
         Acesse sua conta para agendar ou recolher materiais.

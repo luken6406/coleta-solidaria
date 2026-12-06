@@ -17,7 +17,7 @@ function Layout() {
 
         {usuario ? (
           <div className="ml-auto flex items-center gap-3">
-            <span className="text-sm text-gray-600">{usuario}</span>
+            <span className="text-sm text-gray-600">{usuario.nome}</span>
             <button
               onClick={sair}
               className="rounded-md border border-gray-300 px-3 py-1 text-sm font-bold text-gray-700 hover:border-green-700 hover:text-green-700"

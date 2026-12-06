@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { cadastrar } from '../api.js'
 
 function Cadastro() {
   const [nome, setNome] = useState('')
@@ -8,7 +9,7 @@ function Cadastro() {
   const [perfil, setPerfil] = useState('MORADOR')
   const navigate = useNavigate()
 
-  function cadastrar(evento) {
+  async function cadastrarConta(evento) {
     evento.preventDefault()
 
     if (nome === '' || email === '' || senha === '') {
@@ -21,11 +22,17 @@ function Cadastro() {
       return
     }
 
-    navigate('/')
+    try {
+      await cadastrar(nome, email, senha, perfil)
+      alert('Conta criada. Agora faça o login.')
+      navigate('/')
+    } catch (erro) {
+      alert(erro.message)
+    }
   }
 
   return (
-    <form onSubmit={cadastrar} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <form onSubmit={cadastrarConta} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <h1 className="mb-1 text-2xl font-bold">Criar conta</h1>
       <p className="mb-6 text-sm text-gray-500">
         Escolha se você quer descartar recicláveis ou fazer a coleta.

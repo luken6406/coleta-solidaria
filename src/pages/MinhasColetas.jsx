@@ -1,7 +1,25 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { buscarMinhasColetas, cancelarColeta } from '../api.js'
 
 function MinhasColetas() {
-  const coletas = []
+  const [coletas, setColetas] = useState([])
+
+  useEffect(() => {
+    carregar()
+  }, [])
+
+  function carregar() {
+    buscarMinhasColetas()
+      .then((dados) => setColetas(dados))
+      .catch((erro) => alert(erro.message))
+  }
+
+  function cancelar(id) {
+    cancelarColeta(id)
+      .then(() => carregar())
+      .catch((erro) => alert(erro.message))
+  }
 
   return (
     <div>
@@ -23,6 +41,32 @@ function MinhasColetas() {
           Nenhuma coleta agendada ainda.
         </p>
       )}
+
+      {coletas.map((coleta) => (
+        <div key={coleta.id} className="mb-3 rounded-xl border border-gray-200 bg-white p-4">
+          <p className="font-bold">{coleta.endereco} - {coleta.bairro}</p>
+          <p className="text-sm text-gray-600">Data: {coleta.data_preferida}</p>
+          <p className="text-sm text-gray-600">Materiais: {coleta.materiais.join(', ')}</p>
+          <p className="text-sm text-gray-600">Status: {coleta.status}</p>
+
+          {coleta.catador_nome && (
+            <p className="text-sm text-gray-600">Catador: {coleta.catador_nome}</p>
+          )}
+
+          {coleta.peso_total_kg && (
+            <p className="text-sm text-gray-600">Peso: {coleta.peso_total_kg} kg</p>
+          )}
+
+          {coleta.status === 'PENDENTE' && (
+            <button
+              onClick={() => cancelar(coleta.id)}
+              className="mt-3 rounded-md border border-red-300 px-3 py-1 text-sm font-bold text-red-600"
+            >
+              Cancelar
+            </button>
+          )}
+        </div>
+      ))}
     </div>
   )
 }
