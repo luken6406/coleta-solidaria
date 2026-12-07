@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { buscarMinhasColetas, cancelarColeta } from '../api.js'
+import { buscarMinhasColetas, cancelarColeta, buscarImpacto } from '../api.js'
 
 function MinhasColetas() {
   const [coletas, setColetas] = useState([])
+  const [impacto, setImpacto] = useState(null)
 
   useEffect(() => {
     carregar()
+
+    buscarImpacto()
+      .then((dados) => setImpacto(dados))
+      .catch(() => {})
   }, [])
 
   function carregar() {
@@ -35,6 +40,23 @@ function MinhasColetas() {
           Agendar coleta
         </Link>
       </div>
+
+      {impacto && (
+        <div className="mb-6 grid grid-cols-3 gap-3 text-center">
+          <div className="rounded-xl border border-gray-200 bg-white p-3">
+            <p className="text-xl font-bold">{impacto.pontos}</p>
+            <p className="text-xs text-gray-500">pontos</p>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-white p-3">
+            <p className="text-xl font-bold">{impacto.total_kg} kg</p>
+            <p className="text-xs text-gray-500">reciclados</p>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-white p-3">
+            <p className="text-xl font-bold">{impacto.co2_evitado_kg} kg</p>
+            <p className="text-xs text-gray-500">CO2 evitado</p>
+          </div>
+        </div>
+      )}
 
       {coletas.length === 0 && (
         <p className="rounded-xl border border-gray-200 bg-white p-6 text-center text-gray-600">

@@ -1,5 +1,14 @@
+import { useEffect, useState } from 'react'
+import { buscarRanking } from '../api.js'
+
 function Ranking() {
-  const moradores = []
+  const [moradores, setMoradores] = useState([])
+
+  useEffect(() => {
+    buscarRanking()
+      .then((dados) => setMoradores(dados))
+      .catch((erro) => alert(erro.message))
+  }, [])
 
   return (
     <div>
@@ -15,7 +24,9 @@ function Ranking() {
       <ul className="overflow-hidden rounded-xl border border-gray-200 bg-white">
         {moradores.map((morador) => (
           <li key={morador.nome} className="flex justify-between border-b border-gray-100 p-3 last:border-0">
-            <span>{morador.nome}</span>
+            <span>
+              {morador.posicao}. {morador.nome}
+            </span>
             <span className="font-bold text-green-700">{morador.pontos} pontos</span>
           </li>
         ))}
