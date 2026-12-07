@@ -77,3 +77,32 @@ export function concluirColeta(id, pesos) {
     body: JSON.stringify({ pesos: pesos }),
   })
 }
+
+export function buscarRanking() {
+  return pedir('/ranking')
+}
+
+export function buscarMateriais() {
+  return pedir('/materiais')
+}
+
+export function buscarCooperativas(bairro) {
+  const filtro = bairro ? '?bairro=' + encodeURIComponent(bairro) : ''
+  return pedir('/cooperativas' + filtro)
+}
+
+export function buscarPontosColeta(bairro) {
+  const filtro = bairro ? '?bairro=' + encodeURIComponent(bairro) : ''
+  return pedir('/pontos-coleta' + filtro)
+}
+
+export function buscarImpacto() {
+  return pedir('/impacto')
+}
+
+export function pedirDica(pergunta) {
+  return pedir('/ia/dica', {
+    method: 'POST',
+    body: JSON.stringify({ pergunta: pergunta }),
+  })
+}
